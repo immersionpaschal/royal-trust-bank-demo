@@ -26,7 +26,7 @@ small{color:#718096}
 <h2>Welcome, Customer</h2>
 <div class="balance">
 <small style="color:white">DEMO ACCOUNT BALANCE</small>
-<h1 id="balance">₦2,500,000.00</h1>
+<h1 id="balance">$272,000.00</h1>
 <p>Account: 0001234567</p>
 </div>
 <div class="actions">
@@ -47,11 +47,11 @@ small{color:#718096}
 </div>
 </main>
 <script>
-let amount=2500000;
+let amount=272000;
 let records=[];
 function update(){
 document.getElementById('balance').innerText=
-'₦'+amount.toLocaleString('en-NG',{minimumFractionDigits:2});
+'$'+amount.toLocaleString('en-US',{minimumFractionDigits:2});
 document.getElementById('transactions').innerHTML=
 records.map(x=>'<p>'+x+'</p>').join('');
 }
