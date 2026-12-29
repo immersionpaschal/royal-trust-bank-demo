@@ -47,13 +47,16 @@ small{color:#718096}
 </div>
 </main>
 <script>
-let amount=272000;
-let records=[];
+let amount = Number(localStorage.getItem('demoAmount') || 272000);
+let records = JSON.parse(localStorage.getItem('demoRecords') || '[]');
+
 function update(){
 document.getElementById('balance').innerText=
 '$'+amount.toLocaleString('en-US',{minimumFractionDigits:2});
 document.getElementById('transactions').innerHTML=
-records.map(x=>'<p>'+x+'</p>').join('');
+records.map(x=>'<p>'+x+'</p>').join(''); 
+  localStorage.setItem('demoAmount', amount);
+localStorage.setItem('demoRecords', JSON.stringify(records));
 }
 function transfer(){
   let account = prompt('DEMO ONLY: Enter 10-digit test account number');
