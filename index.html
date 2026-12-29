@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Trust Bank - Demo</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#172b4d}
+header{background:#092b55;color:white;padding:25px}
+header h2{margin:0}
+.demo{color:#ffd36a;font-size:12px}
+main{padding:20px}
+.balance{background:#092b55;color:white;padding:25px;border-radius:15px}
+.balance h1{font-size:32px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+button{background:#1258a5;color:white;border:0;padding:15px;border-radius:9px;font-size:15px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+small{color:#718096}
+</style>
+</head>
+<body>
+<header>
+<h2>ROYAL TRUST BANK</h2>
+<p class="demo">DEMONSTRATION WEBSITE</p>
+</header>
+<main>
+<h2>Welcome, Customer</h2>
+<div class="balance">
+<small style="color:white">DEMO ACCOUNT BALANCE</small>
+<h1 id="balance">₦2,500,000.00</h1>
+<p>Account: 0001234567</p>
+</div>
+<div class="actions">
+<button onclick="transfer()">Transfer</button>
+<button onclick="deposit()">Deposit</button>
+<button onclick="history()">Transactions</button>
+<button onclick="alert('Demo customer support')">Support</button>
+</div>
+<div class="card">
+<h3>Account Information</h3>
+<p>Account name: Demo Customer</p>
+<p>Account type: Savings</p>
+<p>Bank: Royal Trust Bank (Demo)</p>
+</div>
+<div class="card">
+<h3>Recent Transactions</h3>
+<div id="transactions">No transactions yet.</div>
+</div>
+</main>
+<script>
+let amount=2500000;
+let records=[];
+function update(){
+document.getElementById('balance').innerText=
+'₦'+amount.toLocaleString('en-NG',{minimumFractionDigits:2});
+document.getElementById('transactions').innerHTML=
+records.map(x=>'<p>'+x+'</p>').join('');
+}
+function transfer(){
+let n=Number(prompt('Enter demo transfer amount'));
+if(n>0&&n<=amount){
+amount-=n;records.unshift('Demo transfer: ₦'+n.toLocaleString());
+update();alert('Simulated transfer completed');
+}else alert('Invalid amount');
+}
+function deposit(){
+let n=Number(prompt('Enter demo deposit amount'));
+if(n>0){
+amount+=n;records.unshift('Demo deposit: ₦'+n.toLocaleString());
+update();alert('Simulated deposit completed');
+}
+}
+function history(){alert(records.join('\n')||'No transactions yet');}
+</script>
+</body>
+</html>
