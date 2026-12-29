@@ -75,7 +75,12 @@ if (!recipient) {
 }
 
 alert("DEMO RECIPIENT: " + recipient);
-  let n = Number(prompt('Enter transfer amount in Naira'));
+ let pin = prompt("DEMO ONLY: Enter transaction PIN");
+
+if (pin !== "3724") {
+  alert("Incorrect demo PIN. Transfer cancelled.");
+  return;
+} let n = Number(prompt('Enter transfer amount in Naira'));
 
   if(n > 0 && n <= amount){
     amount -= n;
