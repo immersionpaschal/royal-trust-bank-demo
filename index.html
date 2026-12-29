@@ -63,7 +63,18 @@ function transfer(){
     alert('Enter a valid 10-digit test account number');
     return;
   }
+let demoAccounts = {
+  "0000000001": "Jessica Luke"
+};
 
+let recipient = demoAccounts[account];
+
+if (!recipient) {
+  alert("Demo account not found");
+  return;
+}
+
+alert("DEMO RECIPIENT: " + recipient);
   let n = Number(prompt('Enter transfer amount in Naira'));
 
   if(n > 0 && n <= amount){
