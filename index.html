@@ -56,11 +56,24 @@ document.getElementById('transactions').innerHTML=
 records.map(x=>'<p>'+x+'</p>').join('');
 }
 function transfer(){
-let n=Number(prompt('Enter demo transfer amount'));
-if(n>0&&n<=amount){
-amount-=n;records.unshift('Demo transfer: ₦'+n.toLocaleString());
-update();alert('Simulated transfer completed');
-}else alert('Invalid amount');
+  let account = prompt('DEMO ONLY: Enter 10-digit test account number');
+  if(account === null) return;
+
+  if(!/^\d{10}$/.test(account)){
+    alert('Enter a valid 10-digit test account number');
+    return;
+  }
+
+  let n = Number(prompt('Enter transfer amount in Naira'));
+
+  if(n > 0 && n <= amount){
+    amount -= n;
+    records.unshift('DEMO transfer to test account ending ' + account.slice(-4) + ': ₦' + n);
+    update();
+    alert('Demo transfer completed. No real money was sent.');
+  } else {
+    alert('Invalid demo amount');
+  }
 }
 function deposit(){
 let n=Number(prompt('Enter demo deposit amount'));
